@@ -18,10 +18,10 @@ VuroMat follows a strictly decoupled **4-repository Open-Core architecture** wit
 
 | Layer | Repository | Visibility & License | Scope |
 |---|---|---|---|
-| **Open-Source Language & Engine** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **Public** · Apache-2.0 (`0` copyleft) | 100% standalone `Vuro` zero-GC static language (`Wasm32`, `WGSL`, ISO C11/zero-`node-gyp` N-API, general PTX), Lean 4 TCB + opt-in Alive2-style `--verify-ir` (`20/20` mutation-gated), `VuroHostABI v2`, OS sandbox, and open WIT IDLs (`@0.2.0` & `@0.3.0`). Runs natively on Chrome/Safari/Firefox/Node/Bun/Linux without requiring VuroMat. |
+| **Open-Source Language & Engine** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **Public** · Apache-2.0 + No Claude (`0` copyleft) | 100% standalone `Vuro` zero-GC static language (`Wasm32`, `WGSL`, ISO C11/zero-`node-gyp` N-API, general PTX), Lean 4 TCB + opt-in Alive2-style `--verify-ir` (`20/20` mutation-gated), `VuroHostABI v2`, OS sandbox, and open WIT IDLs (`@0.2.0` & `@0.3.0`). Runs natively on Chrome/Safari/Firefox/Node/Bun/Linux without requiring VuroMat. |
 | **Closed-Source Client & Firewall** | `zenkit-labs/vuromat` | **Private** · Commercial | **Stage 1**: Zero-Switch Headless CaMeL Opaque-Handle MCP Firewall + Hardware `ES256`/`Ed25519` TouchID Menubar Approver + Native 120Hz `gpui` & zero-JS OS WebView `MailDeck` (local SQLite/FTS5 `<16 ms` cache). **Stage 2** *(PMF-gated)*: Dynamically-linked stock `libcef` Dual-Track Browser. **Stage 3**: Open-standard `wasmtime` Wasm32/WebGPU accelerator (`0 MB` `libcef` cold-unload). |
 | **Closed-Source Mail Service** | `zenkit-labs/zenmail-api` | **Private** · Commercial | Production Unified Mail Engine (Node.js/TS + PostgreSQL 17 + Redis 8 embedding real `.vuro`-compiled `.node` RFC 5322/MIME & zero-XSS HTML sanitizer modules, Flat unlimited mailboxes, managed CASA Tier-2 OAuth umbrella, ColdSire deliverability, CaMeL 6-tool OAuth 2.1 MCP & server-side `HitlSignedReceipt@0.3.0` verification). |
-| **Public Releases** *(this repo)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **Public** · Commercial Binary + Apache-2.0 (`specs/`, `verify-public/`) | Signed binary releases, TUF verification, `SECURITY.md`, issue tracker, open WIT schemas, public `IfcBroker` theorem spec, and canary-verified audit scripts. |
+| **Public Releases** *(this repo)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **Public** · Commercial Binary + Apache-2.0/CC0 + No Claude (`specs/`, `verify-public/`) | Signed binary releases, TUF verification, `SECURITY.md`, issue tracker, open WIT schemas, public `IfcBroker` theorem spec, and canary-verified audit scripts. |
 
 ---
 
@@ -88,7 +88,7 @@ spctl -a -vvv -t install VuroMat-*.dmg
 
 ## Open Protocol Contracts (`specs/`) & Public Verification (`verify-public/`)
 
-Published under **Apache-2.0 / CC0** for independent auditability:
+Published under **Apache-2.0 / CC0 + No Claude Exclusion** for independent auditability:
 
 - [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — Algorithm-tagged asymmetric HITL receipt (`es256-se` Apple Secure Enclave P-256 + `ed25519` YubiKey/CI; byte-identical to `weiyangzen/vuro`, SHA-256 `61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9`).
 - [`specs/v0_2/`](specs/v0_2/) — Frozen `@0.2.0` `SemanticMembrane.wit`, `HitlSignedReceipt.wit`, and `AgentCapabilityManifest.wit`.
@@ -104,4 +104,4 @@ Published under **Apache-2.0 / CC0** for independent auditability:
 
 - **Vulnerability reports**: See [SECURITY.md](SECURITY.md). Do not open public issues for security bugs.
 - **Bug reports & feature requests**: Use the [GitHub Issue Templates](.github/ISSUE_TEMPLATE/config.yml).
-- **License**: VuroMat binaries are distributed under a Commercial Binary License; `specs/` and `verify-public/` are Apache-2.0 / CC0. See [LICENSE](LICENSE).
+- **License**: VuroMat binaries are distributed under a Commercial Binary License + No Claude Exclusion; `specs/` and `verify-public/` are Apache-2.0 / CC0 + No Claude Exclusion (`LicenseRef-VuroMat-No-Claude`). See [LICENSE](LICENSE).
