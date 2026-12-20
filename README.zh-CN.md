@@ -18,10 +18,10 @@ VuroMat 采用彻底解耦的 **4 仓库 Open-Core 架构**，开源语言**绝�
 
 | 层级 | 仓库 | 可见性与协议 | 职责范围 |
 |---|---|---|---|
-| **开源底层语言与引擎** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **公开** · Apache-2.0（零 Copyleft） | 100% 独立可用的 `Vuro` 零 GC 静态语言（`Wasm32`、`WGSL`、ISO C11/零 `node-gyp` N-API、通用 PTX）、Lean 4 TCB + 可选 Alive2 级 `--verify-ir`（`20/20` 变异门禁）、`VuroHostABI v2`、OS 沙箱与开放 WIT 协议（`@0.2.0` & `@0.3.0`）。在 Chrome/Safari/Firefox/Node/Bun/Linux 上完整可用。 |
+| **开源底层语言与引擎** | [`weiyangzen/vuro`](https://github.com/weiyangzen/vuro) | **公开** · Apache-2.0 + No Claude（零 Copyleft） | 100% 独立可用的 `Vuro` 零 GC 静态语言（`Wasm32`、`WGSL`、ISO C11/零 `node-gyp` N-API、通用 PTX）、Lean 4 TCB + 可选 Alive2 级 `--verify-ir`（`20/20` 变异门禁）、`VuroHostABI v2`、OS 沙箱与开放 WIT 协议（`@0.2.0` & `@0.3.0`）。在 Chrome/Safari/Firefox/Node/Bun/Linux 上完整可用。 |
 | **闭源客户端与安全防火墙** | `zenkit-labs/vuromat` | **私有** · 商业闭源 | **Stage 1**：零切换阻力无头 CaMeL 不透明句柄 MCP 防火墙 + 硬件 `ES256`/`Ed25519` TouchID 审批器 + 原生 120Hz `gpui` & 零 JS OS WebView `MailDeck`（本地加密 SQLite/FTS5 `<16 ms` 缓存）。**Stage 2** *(PMF 门禁后解锁)*：动态链接真 `libcef` 双轨浏览器。**Stage 3**：开放标准 `wasmtime` Wasm32/WebGPU 加速器（`0 MB` `libcef` 冷卸载）。 |
 | **闭源邮件服务** | `zenkit-labs/zenmail-api` | **私有** · 商业闭源 | 生产级统一邮件引擎（Node.js/TS + PostgreSQL 17 + Redis 8，内嵌真实 `.vuro` 编译的 `.node` RFC 5322/MIME 与零 XSS HTML 消毒模块、Flat 无限邮箱、预认证 CASA Tier-2 托管 OAuth 伞、ColdSire 送达率、CaMeL 6 工具 OAuth 2.1 MCP 与服务端 `HitlSignedReceipt@0.3.0` 验签）。 |
-| **公开分发仓** *(本仓)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **公开** · 商业二进制许可 + Apache-2.0（`specs/`, `verify-public/`） | 签名发行版、TUF 校验、`SECURITY.md`、开放 WIT 契约、公开 `IfcBroker` 定理规范与金丝雀审计脚本。 |
+| **公开分发仓** *(本仓)* | [`weiyangzen/vuromat`](https://github.com/weiyangzen/vuromat) | **公开** · 商业二进制许可 + Apache-2.0/CC0 + No Claude（`specs/`, `verify-public/`） | 签名发行版、TUF 校验、`SECURITY.md`、开放 WIT 契约、公开 `IfcBroker` 定理规范与金丝雀审计脚本。 |
 
 ---
 
@@ -67,7 +67,7 @@ bash verify-public/zero_phone_home_check.sh --exec ./vuromat --version
 
 ---
 
-## 开放协议契约与公开验证套件（Apache-2.0 / CC0）
+## 开放协议契约与公开验证套件（Apache-2.0 / CC0 + No Claude）
 
 - [`specs/v0_3/HitlSignedReceipt.wit`](specs/v0_3/HitlSignedReceipt.wit) — 算法标记非对称 HITL 审批回执（Apple Secure Enclave `es256-se` P-256 + YubiKey/CI `ed25519`，与 `weiyangzen/vuro` 字节级一致，SHA-256 `61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9`）。
 - [`specs/v0_2/`](specs/v0_2/) — 冻结 `@0.2.0` 契约文件。
@@ -83,4 +83,4 @@ bash verify-public/zero_phone_home_check.sh --exec ./vuromat --version
 
 - **安全漏洞上报**：请阅读 [SECURITY.md](SECURITY.md)，切勿在公开 Issue 中披露未修复漏洞。
 - **缺陷反馈与需求建议**：请使用 [GitHub Issue Templates](.github/ISSUE_TEMPLATE/config.yml)。
-- **许可协议**：VuroMat 二进制发行版采用商业许可；`specs/` 与 `verify-public/` 采用 Apache-2.0 / CC0。详见 [LICENSE](LICENSE)。
+- **许可协议**：VuroMat 二进制发行版采用商业许可 + No Claude 条款；`specs/` 与 `verify-public/` 采用 Apache-2.0 / CC0 + No Claude 条款（`LicenseRef-VuroMat-No-Claude`）。详见 [LICENSE](LICENSE)。
