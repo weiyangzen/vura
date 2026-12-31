@@ -1,15 +1,15 @@
-# Security Policy (`VuroMat`)
+# Security Policy (`Vura`)
 
 ## Reporting a Vulnerability
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
 Please report suspected vulnerabilities privately via GitHub Private Vulnerability
-Reporting on `weiyangzen/vuromat` (Security tab -> *Report a vulnerability*) or via
+Reporting on `weiyangzen/vura` (Security tab -> *Report a vulnerability*) or via
 `security@zenkitlabs.com` with:
-- Affected VuroMat release version, OS, and architecture
+- Affected Vura release version, OS, and architecture
 - Minimal reproduction steps or proof-of-concept
-- Expected vs. actual isolation boundary behavior (Plane A, Plane B, IFC Broker, HITL, or MailDeck reader)
+- Expected vs. actual isolation boundary behavior (Plane A `Vura.app`, Plane C `vura`, Plane B `CompatPane`, IFC Broker, HITL, or MailDeck reader)
 
 ## Response & Patch SLAs
 
@@ -21,8 +21,8 @@ Reporting on `weiyangzen/vuromat` (Security tab -> *Report a vulnerability*) or 
 
 ## Security Architecture Summary
 
-1. **Rule-of-2 Multi-Process Isolation**: Zero untrusted HTML/DOM/media/MIME parsing runs inside the privileged Browser Kernel process.
-2. **Plane B Quarantine (`CompatPane`)**: Legacy Chromium/CEF processes execute inside OS sandboxes (`Seatbelt` / `seccomp-bpf + Landlock` / `AppContainer`) with zero access to OS-Keychain secrets or `ZenMail` OAuth tokens.
-3. **CaMeL Dual-LLM & Deterministic IFC Broker**: Untrusted content is separated from tool-capable Planner LLMs; the deterministic broker enforces non-exfiltration across `Untrusted -> SanitizedSchema -> DraftProposal -> HitlSignedWrite` (formally modeled in Lean 4 in `zenkit-labs/vuromat`) plus a per-turn URL/egress taint firewall.
-4. **Hardware-Signed HITL**: Sensitive external side effects require a single-use cryptographic `HitlSignedReceipt` (`payload_sha256` + TouchID / Passkey / YubiKey signature).
-5. **Signed & Notarized TUF Distribution**: All official binaries are code-signed, notarized, and anchored by Ed25519 TUF transparency metadata published alongside `SHA256SUMS`.
+1. **Arch 4S Dual-Plane Zero-JIT W^X**: Both Plane A (`Vura.app`) and Plane C (`vura`) enforce `allow-jit=false` / `ACG=true`, zero RWX memory mappings, and safe 16-byte `JSValue` representation.
+2. **Rule-of-2 Multi-Process Isolation**: Zero untrusted HTML/DOM/media/MIME parsing runs inside the privileged Browser Kernel process.
+3. **Plane B Quarantine (`CompatPane`)**: Legacy stock Chromium/CEF processes execute inside OS sandboxes (`Seatbelt` / `seccomp-bpf + Landlock` / `AppContainer`) with zero access to OS-Keychain secrets or MailDeck tokens, and cold-unload to `0 B` RSS when idle.
+4. **CaMeL Dual-LLM & Formal Lean 4 IFC Broker**: Untrusted content is separated from tool-capable Planner LLMs; the deterministic broker enforces non-exfiltration across `Untrusted -> SanitizedSchema -> DraftProposal -> HitlSignedWrite` (formally proved in Lean 4 in `specs/BrowserUltimateSpec.lean`) plus a per-turn URL/egress taint firewall.
+5. **Hardware-Signed HITL & TUF Distribution**: Sensitive external side effects require a single-use cryptographic `HitlSignedReceipt` (`payload_sha256` + hardware signature). All official releases are code-signed, Ed25519-signed, and anchored by 4-role TUF transparency metadata published alongside `SHA256SUMS`.

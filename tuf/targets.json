@@ -1,0 +1,78 @@
+{
+  "signatures": [
+    {
+      "keyid": "949330136dd9997695c1511ce945afe7a8c5ccff4e48e1f7c5b7835436c9a9cc",
+      "sig": "ddbc4c6a1d462c8a09df92426d2a3a4a247f0e6bb9e0fd0bffee6ca53cf96fb10276bc63b85523da6b6ee5f07f4ff63332eec26d643202077809916cd0c45105"
+    }
+  ],
+  "signed": {
+    "_type": "targets",
+    "cve_advisories": [
+      {
+        "cve_id": "CVE-2026-50003",
+        "disclosed_unix_s": 1798696400,
+        "fixed_component": "chromium-cef156",
+        "severity": "high"
+      }
+    ],
+    "expires": "2027-01-14T06:53:20Z",
+    "expires_unix_s": 1799909600,
+    "published_unix_s": 1798700000,
+    "spec_version": "1.0.31",
+    "targets": {
+      "bin/vura-5.0.0-darwin-arm64": {
+        "custom": {
+          "cef_version": "156.0.34+g69a489b+chromium-156.0.8078.129",
+          "channel": "stable",
+          "release_version": "5.0.0",
+          "rollout_pct": 100,
+          "target_os_arch": "macos-aarch64"
+        },
+        "hashes": {
+          "sha256": "2109ea2d6eef7817c91af6e4a5f356eb545dbc115ee1898ccdc5d77f87ff4b8f"
+        },
+        "length": 4285056
+      },
+      "stable/Vura-5.0.0-linux-x86_64.AppImage": {
+        "custom": {
+          "cef_version": "156.0.34+g69a489b+chromium-156.0.8078.129",
+          "channel": "stable",
+          "release_version": "5.0.0",
+          "rollout_pct": 100,
+          "target_os_arch": "linux-x86_64"
+        },
+        "hashes": {
+          "sha256": "819e3e0948ce7f62d79cfc8b265c9a84a4f6bd6e6cd2a47a567249b610e58dc4"
+        },
+        "length": 110276
+      },
+      "stable/Vura-5.0.0-macos-arm64.dmg": {
+        "custom": {
+          "cef_version": "156.0.34+g69a489b+chromium-156.0.8078.129",
+          "channel": "stable",
+          "release_version": "5.0.0",
+          "rollout_pct": 100,
+          "target_os_arch": "darwin-arm64"
+        },
+        "hashes": {
+          "sha256": "719bd23c5d8863451689b7fa7ddbebfc94798178598ec4b436e66d273120da57"
+        },
+        "length": 495857
+      },
+      "stable/Vura-5.0.0-windows-x64.msi": {
+        "custom": {
+          "cef_version": "156.0.34+g69a489b+chromium-156.0.8078.129",
+          "channel": "stable",
+          "release_version": "5.0.0",
+          "rollout_pct": 100,
+          "target_os_arch": "windows-x86_64"
+        },
+        "hashes": {
+          "sha256": "9fb0d369b245d83ee68678a81794b1be1e5e948350bcad07ab82c69731dfc4df"
+        },
+        "length": 189605
+      }
+    },
+    "version": 1
+  }
+}

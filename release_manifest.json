@@ -1,0 +1,59 @@
+{
+  "chromium_cpp_patches": 0,
+  "control_plane_intact_pct": 100,
+  "control_plane_policy": "LicenseRef-MIT-Zen-No-Claude-1.0",
+  "ext_02_signing_status": "awaiting_external_authority",
+  "ext_02_waiver": "EXT-02_awaiting_external_authority",
+  "formal_and_open_contracts": {
+    "lean4_spec_path": "specs/BrowserUltimateSpec.lean",
+    "lean4_spec_sha256": "819e3e0948ce7f62d79cfc8b265c9a84a4f6bd6e6cd2a47a567249b610e58dc4",
+    "wit_digests": {
+      "specs/v0_2/AgentCapabilityManifest.wit": "9fb4d589d79f931c69615707ef1132cf51500e8bcab0e4c68810282c1681a434",
+      "specs/v0_2/HitlSignedReceipt.wit": "8f8e40ed8e925c152c32b72dc6cc7021f7e8f6a6624655a7f0d3490c6cf1aeb4",
+      "specs/v0_2/SemanticMembrane.wit": "78ee48bf0e0d2e10a76dd2fea119a982320e8757d094e549e2dc9daf9bf0a710",
+      "specs/v0_3/HitlSignedReceipt.wit": "61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9"
+    }
+  },
+  "pinned_cef_version": "156.0.34+g69a489b+chromium-156.0.8078.129",
+  "public_repository": "weiyangzen/vura",
+  "published_utc": "2026-12-31T06:53:20Z",
+  "release_signing_key": {
+    "algorithm": "Ed25519-RFC8032",
+    "key_id_sha256": "ff709a5b86ca44eeae1ecc5428dae5c38e48055fd9a823ec5050d867af802882",
+    "public_key_hex": "0d7550754e0800a5d237eef5826035766b9b3e5a15868a940ab289958788e3b0",
+    "public_key_pem_file": "vura-release-ed25519.pub"
+  },
+  "release_version": "5.0.0",
+  "sbom": {
+    "cyclonedx_1_5_path": "sbom/sbom.cdx.json",
+    "cyclonedx_1_5_sha256": "9fb0d369b245d83ee68678a81794b1be1e5e948350bcad07ab82c69731dfc4df",
+    "spdx_2_3_path": "sbom/sbom.spdx.json",
+    "spdx_2_3_sha256": "719bd23c5d8863451689b7fa7ddbebfc94798178598ec4b436e66d273120da57",
+    "spdx_violations": 0,
+    "third_party_components": 410
+  },
+  "schema": "vura.v50.public_release_manifest.v1",
+  "signed_binaries": [
+    {
+      "allow_jit": false,
+      "bytes": 4285056,
+      "dwarf_leaks": 0,
+      "host_paths_scrubbed": 132,
+      "path": "bin/vura-5.0.0-darwin-arm64",
+      "sha256": "2109ea2d6eef7817c91af6e4a5f356eb545dbc115ee1898ccdc5d77f87ff4b8f",
+      "signature_path": "bin/vura-5.0.0-darwin-arm64.sig"
+    }
+  ],
+  "tuf": {
+    "channel": "stable",
+    "files": [
+      "tuf/root.json",
+      "tuf/timestamp.json",
+      "tuf/snapshot.json",
+      "tuf/targets.json"
+    ],
+    "root_version": 1,
+    "spec_version": "1.0.31",
+    "targets_version": 1
+  }
+}
