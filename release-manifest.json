@@ -1,0 +1,14 @@
+{
+  "schema": "vura.v60.public_release_manifest.v1",
+  "public_repository": "weiyangzen/vura",
+  "release_version": "6.0.0",
+  "zero_cargo": true,
+  "control_plane_policy": "LicenseRef-MIT-Zen-No-Claude-1.0",
+  "control_plane_intact_pct": 100,
+  "signed_binary": {"path": "bin/vura-6.0.0-darwin-arm64", "bytes": 2947328, "sha256": "30467a1a6bee8e8e0376d04d78f5e0a4201bbf5447d8255133b8f2e226bb165f", "allow_jit": false, "dwarf_leaks": 0, "host_paths_scrubbed": 1},
+  "release_pubkey_hex": "4a72e4035bb435d0aa42d43b8873d9f07cb9bf476fe2ade0aba49983eebd425e",
+  "tuf_root_pubkey_hex": "d715a6cee26fc581d67572b304ea18fd0ff076a5191d66c8e87b3dfa0aa942af",
+  "sbom_spdx_sha256": "83aa774899fc3c6a9b587b92a468a197015f007c872a99b83a5d9f5b9091c16a",
+  "sbom_cdx_sha256": "dc3ca8e1bea03c31b726cb986e79d847eed01788f2cf1d7e16129a780647dbcf",
+  "lean4_camel_kernel_sha256": "3def45712931518fa97079430d83a74b4b1f92c3d1af6ecec85604a73ace36db"
+}

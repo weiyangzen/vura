@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-# Rootless 3-OS Zero-Phone-Home Egress Auditor & Mandatory 1-Byte Positive-Control Canary.
+# Rootless Zero-Phone-Home Egress Auditor & Mandatory 1-Byte Positive-Control Canary.
 set -euo pipefail
 OS_NAME="$(uname -s)"
 run_confined() {
@@ -9,7 +9,7 @@ run_confined() {
   elif [[ "$OS_NAME" == "Linux" ]]; then
     unshare -Urn -- bash -c 'ip link set lo up 2>/dev/null || true; exec "$@"' _ "$@"
   else
-    echo "ERROR: Unsupported POSIX OS '$OS_NAME'" >&2; return 2
+    echo "ERROR: Unsupported OS $OS_NAME" >&2; return 2
   fi
 }
 case "${1:-}" in

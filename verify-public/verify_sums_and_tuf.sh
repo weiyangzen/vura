@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-# 1-Command Public Release Verifier for weiyangzen/vura (Vura v5.0).
+# 1-Command Public Release Verifier for weiyangzen/vura (Vura v6.0 Zero-Cargo).
 set -euo pipefail
 BUNDLE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 while [[ $# -gt 0 ]]; do
@@ -9,52 +9,65 @@ done
 cd "$BUNDLE_DIR"
 echo "[verify] 1/5 Verifying SHA256SUMS..."
 if command -v sha256sum >/dev/null 2>&1; then sha256sum -c SHA256SUMS; else shasum -a 256 -c SHA256SUMS; fi
-echo "[verify] 2/5 Verifying Ed25519 SHA256SUMS.sig & signed binary .sig via OpenSSL..."
-openssl pkeyutl -verify -pubin -inkey vura-release-ed25519.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
-BIN_FOUND=0
-for b in bin/vura-*; do
-  [[ "$b" == *.sig || ! -f "$b" ]] && continue
-  BIN_FOUND=1
-  openssl pkeyutl -verify -pubin -inkey vura-release-ed25519.pub -rawin -in "$b" -sigfile "${b}.sig"
-done
-[[ "$BIN_FOUND" -eq 1 ]] || { echo "ERROR: no signed vura binary under bin/" >&2; exit 1; }
-echo "[verify] 3/5 Verifying 4-role TUF chain, SBOMs, WIT @0.3.0, Lean 4 V5 spec & zero-leak/zero-DWARF..."
+echo "[verify] 2/5 Verifying RFC 8032 Ed25519 SHA256SUMS.sig & bin/vura-6.0.0-darwin-arm64.sig via OpenSSL..."
+for _d in /opt/homebrew/opt/openssl@3/bin /usr/local/opt/openssl@3/bin /opt/homebrew/bin; do [ -d "$_d" ] && export PATH="$_d:$PATH"; done
+openssl pkeyutl -verify -pubin -inkey vura-release-ed25519.pub -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig >/dev/null
+openssl pkeyutl -verify -pubin -inkey vura-release-ed25519.pub -rawin -in bin/vura-6.0.0-darwin-arm64 -sigfile bin/vura-6.0.0-darwin-arm64.sig >/dev/null
+echo "[verify] 3/5 Verifying 4-role TUF OpenSSL Ed25519 chain, SBOMs, Lean 4 kernel & zero-leak/zero-DWARF..."
 python3 - "$BUNDLE_DIR" <<'PYEOF'
-import hashlib, json, re, sys
+import base64, hashlib, json, re, subprocess, sys, tempfile
 from pathlib import Path
 root = Path(sys.argv[1])
-listed = {line.split("  ", 1)[1] for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines()}
-repo_meta = {"SHA256SUMS", "SHA256SUMS.sig", "LICENSE", "NO-CLAUDE.md", "AGENTS.md", "CLAUDE.md", "SECURITY.md", "robots.txt", ".gitignore", ".claudeignore"}
-repo_prefixes = (".git/", ".github/", ".claude/", ".well-known/")
+listed = {ln.split('  ', 1)[1] for ln in (root / 'SHA256SUMS').read_text(encoding='utf-8').splitlines() if ln.strip()}
+repo_meta = {'SHA256SUMS', 'SHA256SUMS.sig', 'LICENSE', 'NO-CLAUDE.md', 'AGENTS.md', 'CLAUDE.md', 'PROPRIETARY-ZEN-NO-CLAUDE-ADDENDUM.md', 'robots.txt', '.gitignore', '.claudeignore'}
+repo_pfx = ('.git/', '.github/', '.claude/', '.well-known/')
 actual = set()
-for p in sorted(root.rglob("*")):
+for p in sorted(root.rglob('*')):
     rel = p.relative_to(root).as_posix()
-    if rel in (".git", ".github", ".claude", ".well-known") or rel.startswith(repo_prefixes): continue
-    assert not p.is_symlink(), f"forbidden symlink: {p}"
+    if rel in ('.git', '.github', '.claude', '.well-known') or rel.startswith(repo_pfx): continue
+    assert not p.is_symlink(), f'forbidden symlink: {rel}'
     if p.is_file() and rel not in repo_meta: actual.add(rel)
-assert actual == listed, f"SHA256SUMS mismatch: extra={actual-listed} missing={listed-actual}"
-tuf = {k: json.loads((root / f"tuf/{k}.json").read_text(encoding="utf-8")) for k in ("root", "timestamp", "snapshot", "targets")}
-for k, ms in [("root", 2), ("timestamp", 1), ("snapshot", 1), ("targets", 1)]:
-    assert tuf[k]["signed"]["_type"] == k and len(tuf[k]["signatures"]) >= ms
-canon = lambda o: json.dumps(o, sort_keys=True, separators=(",", ":")).encode()
-assert tuf["timestamp"]["signed"]["meta"]["snapshot.json"]["hashes"]["sha256"] == hashlib.sha256(canon(tuf["snapshot"]["signed"])).hexdigest()
-assert tuf["snapshot"]["signed"]["meta"]["targets.json"]["hashes"]["sha256"] == hashlib.sha256(canon(tuf["targets"]["signed"])).hexdigest()
-spdx, cdx = json.loads((root / "sbom/sbom.spdx.json").read_text()), json.loads((root / "sbom/sbom.cdx.json").read_text())
-assert spdx["spdxVersion"] == "SPDX-2.3" and cdx["bomFormat"] == "CycloneDX" and len(spdx["packages"]) == len(cdx["components"]) >= 10
-copyleft_re = re.compile(r"(?<![A-Za-z0-9-])(?:GPL|AGPL|LGPL|SSPL|EUPL)(?![A-Za-z0-9-])", re.I)
-for pkg in spdx["packages"]: assert not copyleft_re.search(pkg["licenseConcluded"])
-assert hashlib.sha256((root / "specs/v0_3/HitlSignedReceipt.wit").read_bytes()).hexdigest() == "61b4f4d5e209b29bf249125c1d102a93c7142761a78016845a3b3a5ed4d748e9"
-lean_txt = (root / "specs/BrowserUltimateSpec.lean").read_text(encoding="utf-8")
-assert "Apache-2.0" in lean_txt.splitlines()[0] and "def VuraV5SafetyInvariant" in lean_txt
-forbidden = [x.encode() for x in ["LicenseRef-" + "Zenkit-Proprietary", "BEGIN " + "PRIVATE KEY", "zenkit-" + "labs/vura", "zenkit-" + "labs/zenmail", "/" + "Users/", "/" + "home/", "__" + "DWARF", "DW_AT_" + "comp_dir"]]
-stale = ("vuro" + "mat").encode()
+assert actual == listed, f'SHA256SUMS mismatch: extra={actual-listed} missing={listed-actual}'
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory() as td:
+    tdp = Path(td)
+    roles = {}
+    for role in ('root', 'timestamp', 'snapshot', 'targets'):
+        raw = (root / f'tuf/{role}.json').read_text(encoding='utf-8')
+        obj = json.loads(raw)
+        m = re.search(r'"signed"\s*:\s*(\{.*\})\s*\}\s*$', raw, re.S)
+        assert obj['signed']['_type'] == role and m
+        roles[role] = (obj, m.group(1).encode('utf-8'))
+    ro = roles['root'][0]
+    for role in ('root', 'timestamp', 'snapshot', 'targets'):
+        obj, sbytes = roles[role]
+        se = obj['signatures'][0]
+        assert se['keyid'] in ro['signed']['roles'][role]['keyids']
+        pk_hex = ro['signed']['keys'][se['keyid']]['keyval']['public']
+        der = bytes.fromhex('302a300506032b6570032100') + bytes.fromhex(pk_hex)
+        (tdp / 'k.pem').write_text('-----BEGIN PUBLIC KEY-----\n' + base64.b64encode(der).decode() + '\n-----END PUBLIC KEY-----\n')
+        (tdp / 's.bin').write_bytes(bytes.fromhex(se['sig'])); (tdp / 'm.bin').write_bytes(sbytes)
+        subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', str(tdp/'k.pem'), '-rawin', '-in', str(tdp/'m.bin'), '-sigfile', str(tdp/'s.bin')], check=True, stdout=subprocess.DEVNULL)
+assert roles['timestamp'][0]['signed']['meta']['snapshot.json']['hashes']['sha256'] == sha(root / 'tuf/snapshot.json')
+assert roles['snapshot'][0]['signed']['meta']['targets.json']['hashes']['sha256'] == sha(root / 'tuf/targets.json')
+tgts = roles['targets'][0]['signed']['targets']
+assert tgts['bin/vura-6.0.0-darwin-arm64']['hashes']['sha256'] == sha(root / 'bin/vura-6.0.0-darwin-arm64')
+assert tgts['specs/VuraV6CamelKernel.lean']['hashes']['sha256'] == sha(root / 'specs/VuraV6CamelKernel.lean')
+spdx, cdx = json.loads((root/'sbom/sbom.spdx.json').read_text()), json.loads((root/'sbom/sbom.cdx.json').read_text())
+assert spdx['spdxVersion'] == 'SPDX-2.3' and cdx['bomFormat'] == 'CycloneDX' and len(spdx['packages']) == len(cdx['components']) >= 10
+copyleft = re.compile(r'\b(?:GPL|AGPL|LGPL|SSPL|EUPL)\b', re.I)
+for pkg in spdx['packages']: assert not copyleft.search(pkg['licenseConcluded'])
+lean = (root / 'specs/VuraV6CamelKernel.lean').read_text(encoding='utf-8')
+assert lean.startswith('-- SPDX-License-Identifier: Apache-2.0') and 'theorem vura_v6_camel_kernel_sound' in lean
+forb = [x.encode() for x in ['LicenseRef-'+'Zenkit-Proprietary', 'BEGIN '+'PRIVATE KEY', 'zenkit-'+'labs/', '/'+'Users/', '/'+'home/', '__'+'DWARF', 'DW_AT_'+'comp_dir']]
+stale = ('vuro'+'mat').encode()
 for rel in sorted(actual):
-    assert not rel.endswith(".rs"), f"Rust source leaked: {rel}"
-    if rel.endswith(".sig"): continue
+    assert not rel.endswith(('.rs', '.rsn', '.vuro', '.c', '.pem', '.key')), f'source/key leaked: {rel}'
+    if rel.endswith('.sig'): continue
     raw = (root / rel).read_bytes()
-    for m in forbidden: assert m not in raw, f"forbidden marker in {rel}"
-    assert stale not in raw.lower(), f"stale brand in {rel}"
-    if rel.startswith("bin/"): assert len(raw) <= 5_033_165
-print(f"[verify] 4/5 Verified {len(actual)} files, TUF v{tuf['targets']['signed']['version']}, {len(spdx['packages'])} SBOM packages, signed vura binary, WIT @0.3.0 & Lean 4 V5 spec.")
-print("[verify] 5/5 PASS: SHA256SUMS + Ed25519 + TUF + SBOM + Zero-Leak + Zero-DWARF verified.")
+    for m in forb: assert m not in raw, f'forbidden marker in {rel}'
+    assert stale not in raw.lower(), f'stale brand in {rel}'
+    if rel.startswith('bin/'): assert len(raw) <= 3145728
+print(f'[verify] 4/5 Verified {len(actual)} files, 4-role OpenSSL TUF v1, {len(spdx["packages"])} SBOM pkgs, <=3.0MB vura binary & Lean 4 CaMeL kernel.')
+print('[verify] 5/5 PASS: SHA256SUMS + Ed25519 + 4-Role TUF + SBOM + Zero-Leak + Zero-DWARF verified.')
 PYEOF
