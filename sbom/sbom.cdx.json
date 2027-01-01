@@ -1,12 +1,12 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:60000000-7675-7261-7075-626d6972726f",
+  "serialNumber": "urn:uuid:70000000-7675-7261-7075-626d6972726f",
   "version": 1,
-  "metadata": {"timestamp": "2027-01-01T00:00:00Z", "component": {"type": "application", "name": "vura", "version": "6.0.0"}},
+  "metadata": {"timestamp": "2027-01-01T00:00:00Z", "component": {"type": "application", "name": "vura", "version": "7.0.0"}},
   "components": [
-    {"bom-ref":"vura-cli","type":"application","name":"vura-6.0.0-darwin-arm64","version":"6.0.0","licenses":[{"expression":"NOASSERTION"}],"hashes":[{"alg":"SHA-256","content":"30467a1a6bee8e8e0376d04d78f5e0a4201bbf5447d8255133b8f2e226bb165f"}]},
-    {"bom-ref":"camel-lean4","type":"file","name":"VuraV6CamelKernel.lean","version":"6.0.0","licenses":[{"expression":"Apache-2.0"}],"hashes":[{"alg":"SHA-256","content":"3def45712931518fa97079430d83a74b4b1f92c3d1af6ecec85604a73ace36db"}]},
+    {"bom-ref":"vura-cli","type":"application","name":"vura-7.0.0-darwin-arm64","version":"7.0.0","licenses":[{"expression":"NOASSERTION"}],"hashes":[{"alg":"SHA-256","content":"fa677310348d79b816c4a7393da3938ce6a2d0c17884e09eee1dcc46bd9e5a7d"}]},
+    {"bom-ref":"camel-lean4","type":"file","name":"VuraV6CamelKernel.lean","version":"7.0.0","licenses":[{"expression":"Apache-2.0"}],"hashes":[{"alg":"SHA-256","content":"3def45712931518fa97079430d83a74b4b1f92c3d1af6ecec85604a73ace36db"}]},
     {"bom-ref":"raisin-arm64","type":"library","name":"raisin-arm64","version":"99ee4d5","licenses":[{"expression":"Apache-2.0"}]},
     {"bom-ref":"vuro-aot-ext","type":"library","name":"vuro-aot-ext","version":"2.0.0","licenses":[{"expression":"Apache-2.0"}]},
     {"bom-ref":"quickjs-ng","type":"library","name":"quickjs-ng","version":"0.9.0","licenses":[{"expression":"MIT"}]},

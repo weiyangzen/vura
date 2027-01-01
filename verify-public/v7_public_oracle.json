@@ -1,0 +1,16 @@
+{
+  "schema": "vura.v70.public_oracle.v1",
+  "release_version": "7.0.0",
+  "target_platform": "aarch64-apple-darwin",
+  "zero_cargo": true,
+  "vura_cli_max_bytes": 3500000,
+  "vura_cli_allow_jit": false,
+  "vura_dmg_bundle_id": "ai.zenkit.vura",
+  "spdx_gpl_agpl_allowed": 0,
+  "tuf_roles_required": 4,
+  "public_proof_sites": [
+    {"id": "hn_frontpage", "input": "news.ycombinator.com", "needle": "Hacker News"},
+    {"id": "iana_root_db", "input": "www.iana.org/domains/root/db", "needle": "Top-Level Domains"},
+    {"id": "google_home", "input": "google.com", "needle": "Google"}
+  ]
+}

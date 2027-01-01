@@ -1,4 +1,4 @@
 {
-  "signatures": [{"keyid": "45e76e80b9b997a6e4bcbf77412cdcef6fb8c0aeaff089df2e35afbeb1ccd1eb", "sig": "a2cadc4331fe5eeb1a7b1d73344936365a0df85395d4036cfbb4ff86376d58ed5c9c43161c4e47df7b85d8a044954821806f5f29daef78d1d17c620f022eab06"}],
-  "signed": {"_type":"snapshot","spec_version":"1.0.31","version":1,"expires":"2028-01-01T00:00:00Z","meta":{"targets.json":{"version":1,"length":1035,"hashes":{"sha256":"3313c42450049ead90982931fb4a88dc8fde1fd1368bf59c57609261ffa4e789"}}}}
+  "signatures": [{"keyid": "b0add5ad575abba98f962435c1be2a985602c9349e83bcd70293c5110f73ddd2", "sig": "c46ba748c6cee57589caf2f5b83a65869da5741b067929babd7fcd2fca0d4fbb504a1a505057b166aa1e02bf5a678ed08f60239ff8fe8b0922c592c335c1dd05"}],
+  "signed": {"_type":"snapshot","spec_version":"1.0.31","version":1,"expires":"2028-01-01T00:00:00Z","meta":{"targets.json":{"version":1,"length":1031,"hashes":{"sha256":"90f9e3c5d4a87db3ba9c315fe652905eaa8c3465bf48f7b5753425d4c1e89567"}}}}
 }

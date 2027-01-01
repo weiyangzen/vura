@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0 OR CC0-1.0
-# Rootless Zero-Phone-Home Egress Auditor & Mandatory 1-Byte Positive-Control Canary.
+# Rootless Zero-Phone-Home Egress Auditor & 1-Byte Positive-Control Canary (Vura v7.0).
 set -euo pipefail
+for _d in /opt/homebrew/opt/openssl@3/bin /usr/local/opt/openssl@3/bin /opt/homebrew/bin; do [ -d "$_d" ] && export PATH="$_d:$PATH"; done
 OS_NAME="$(uname -s)"
 run_confined() {
   if [[ "$OS_NAME" == "Darwin" ]]; then
     sandbox-exec -p '(version 1) (allow default) (deny network-outbound (remote ip)) (allow network-outbound (remote ip "localhost:*"))' "$@"
   elif [[ "$OS_NAME" == "Linux" ]]; then
     unshare -Urn -- bash -c 'ip link set lo up 2>/dev/null || true; exec "$@"' _ "$@"
-  else
-    echo "ERROR: Unsupported OS $OS_NAME" >&2; return 2
-  fi
+  else echo "ERROR: Unsupported OS $OS_NAME" >&2; return 2; fi
 }
 case "${1:-}" in
   --self-test)

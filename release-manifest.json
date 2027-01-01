@@ -1,14 +1,14 @@
 {
-  "schema": "vura.v60.public_release_manifest.v1",
+  "schema": "vura.v70.public_release_manifest.v1",
   "public_repository": "weiyangzen/vura",
-  "release_version": "6.0.0",
+  "release_version": "7.0.0",
   "zero_cargo": true,
   "control_plane_policy": "LicenseRef-MIT-Zen-No-Claude-1.0",
   "control_plane_intact_pct": 100,
-  "signed_binary": {"path": "bin/vura-6.0.0-darwin-arm64", "bytes": 2947328, "sha256": "30467a1a6bee8e8e0376d04d78f5e0a4201bbf5447d8255133b8f2e226bb165f", "allow_jit": false, "dwarf_leaks": 0, "host_paths_scrubbed": 1},
-  "release_pubkey_hex": "4a72e4035bb435d0aa42d43b8873d9f07cb9bf476fe2ade0aba49983eebd425e",
-  "tuf_root_pubkey_hex": "d715a6cee26fc581d67572b304ea18fd0ff076a5191d66c8e87b3dfa0aa942af",
-  "sbom_spdx_sha256": "83aa774899fc3c6a9b587b92a468a197015f007c872a99b83a5d9f5b9091c16a",
-  "sbom_cdx_sha256": "dc3ca8e1bea03c31b726cb986e79d847eed01788f2cf1d7e16129a780647dbcf",
+  "signed_binary": {"path": "bin/vura-7.0.0-darwin-arm64", "bytes": 591248, "sha256": "fa677310348d79b816c4a7393da3938ce6a2d0c17884e09eee1dcc46bd9e5a7d", "allow_jit": false, "dwarf_leaks": 0, "host_paths_scrubbed": 0},
+  "release_pubkey_hex": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+  "tuf_root_pubkey_hex": "7d6513648f4c4f0a7cc3b577a44587d199c85c40506cc0f3cf845845416f0fad",
+  "sbom_spdx_sha256": "ffc8ada86deb51b49249dfefcb12f576b8d770fa3fb80f206f1511ccfc939d4b",
+  "sbom_cdx_sha256": "36924ae3bc1f889ea7641852403722adcf67b3d9ea3f8254a2ee7679148a11fe",
   "lean4_camel_kernel_sha256": "3def45712931518fa97079430d83a74b4b1f92c3d1af6ecec85604a73ace36db"
 }

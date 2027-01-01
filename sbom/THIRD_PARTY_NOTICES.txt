@@ -1,8 +1,8 @@
-Vura v6.0.0 Third-Party Software Notices (weiyangzen/vura)
+Vura v7.0.0 Third-Party Software Notices (weiyangzen/vura)
 ==========================================================
-Policy: Zero Cargo, Zero Rust in v6/, Zero GPL/AGPL/LGPL/SSPL/EUPL dependencies.
+Policy: Zero Cargo, Zero Rust in v6/v7, Zero GPL/AGPL/LGPL/SSPL/EUPL dependencies.
 
-- VuraV6CamelKernel.lean 6.0.0 | Apache-2.0
+- VuraV6CamelKernel.lean 7.0.0 | Apache-2.0
 - raisin-arm64 99ee4d5 | Apache-2.0
 - vuro-aot-ext 2.0.0 | Apache-2.0
 - quickjs-ng 0.9.0 | MIT
